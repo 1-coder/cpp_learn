@@ -3,8 +3,6 @@
 
 using namespace std;
 
-
-
 void print(string &str){
     cout << str << "\n";
 }
@@ -14,7 +12,6 @@ int add(int a, int b){
 }
 
 void (*fptr)(string &str) = print;
-
 int (*fptradd)(int, int) = add;
 
 int main(){
