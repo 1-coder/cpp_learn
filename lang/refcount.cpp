@@ -5,7 +5,6 @@ class RefSmartPtr{
         int *ptr;
         int *count;
     public:
-
         explicit RefSmartPtr(int val):ptr{new int(val)},count{new int(1)}{}
 
         RefSmartPtr(const RefSmartPtr& other){
@@ -39,8 +38,10 @@ class RefSmartPtr{
         int getCount(){ return *count;}
 
         virtual ~RefSmartPtr(){
-            --count;
-            if(count == 0){
+            std::cout << "virtual ~RefSmartPtr()\n";
+            --(*count);
+            if(*count == 0){
+                std::cout << "free ptr \n";
                 delete ptr, count;
             }
         }
