@@ -3,7 +3,7 @@
 
 using namespace std;
 
-void print(string &str){
+void print(const string &str){
     cout << str << "\n";
 }
 
@@ -11,7 +11,7 @@ int add(int a, int b){
     return a + b;
 }
 
-void (*fptr)(string &str) = print;
+void (*fptr)(const string &str) = print;
 int (*fptradd)(int, int) = add;
 
 int main(){
